@@ -1,0 +1,16 @@
+function utility-copy() {
+    path=$(pwd)
+    while [[ "$path" != "" && ! -e "$path/.sming/" ]]; do
+        path=${path%/*}
+    done
+
+    find ../../sming-code/sming-utilities/ -iname "SmingCode*" -type d | sed 's/\.\.\/\.\.\/sming-code\/sming-utilities\/SmingCode/Tag/' | xargs dotnet sln remove
+    find ../../sming-code/sming-utilities/ -iname "SmingCode*" -type d | sed 's/\.\.\/\.\.\/sming-code\/sming-utilities\/SmingCode/Tag/' | xargs rm -rf
+    find ../../sming-code/sming-utilities/ -iname "SmingCode*" -type d -exec cp -r -t $path {} +
+    local cmd="find \"$path\" -iname \"SmingCode*\" | sed 'p;s/\\SmingCode/\\Tag/' | xargs -n2 mv"
+    echo "$cmd"
+    eval "$cmd"
+    eval "$cmd"
+    find $path -name '*.cs' -o -name '*.csproj' -exec sed -i -e 's/SmingCode/Tag/g' {} \;
+    find ../../sming-code/sming-utilities/ -iname "SmingCode*" -type d | sed 's/\.\.\/\.\.\/sming-code\/sming-utilities\/SmingCode/Tag/' | xargs dotnet sln add
+}

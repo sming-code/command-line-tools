@@ -1,0 +1,15 @@
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/bin/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/bin/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.deps.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/bin/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.runtimeconfig.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/bin/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/bin/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.pdb
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.GeneratedMSBuildEditorConfig.editorconfig
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.AssemblyInfoInputs.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.AssemblyInfo.cs
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.csproj.CoreCompileInputs.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.sourcelink.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/refint/Tag.CommandLineTools.StandardizeProjectFiles.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.pdb
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/Tag.CommandLineTools.StandardizeProjectFiles.genruntimeconfig.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.StandardizeProjectFiles/obj/Debug/net10.0/ref/Tag.CommandLineTools.StandardizeProjectFiles.dll

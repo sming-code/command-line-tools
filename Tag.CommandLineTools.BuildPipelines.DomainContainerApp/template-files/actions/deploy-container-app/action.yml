@@ -1,0 +1,46 @@
+name: Deploy container app
+description: 'Deploy a container app and associated resources to azure'
+
+runs:
+  using: "composite"
+  steps:
+  - name: get-required-variables
+    id: container-app-variables
+    shell: bash
+    run: |
+      caeId="$(az containerapp env list -g ${{ env.environment-resource-group-name }} --query '[?name==`'${{ env.container-app-environment-name }}'`].id | [0]')"
+      latestRevisionNo="$(az containerapp show --name ${{ env.container-app-name }} -g ${{ env.resource-group-name }} --query 'properties.template.revisionSuffix')"
+      echo "latest-revision-no=$latestRevisionNo" >> $GITHUB_OUTPUT
+      echo "cae-id=$caeId" >> $GITHUB_OUTPUT
+
+  - name: deploy-container-app-revision
+    uses: azure/bicep-deploy@v2
+    with:
+      type: deployment
+      operation: create
+      name: deploy-${{ env.container-app-name }}-revision-${{ env.revision-suffix }}
+      scope: resourceGroup
+      subscription-id: ${{ env.subscription-id }}
+      resource-group-name: ${{ env.resource-group-name }}
+      template-file: ./.github/bicep/create-container-app-revision.bicep
+      parameters: |
+        app_config_name: app-config-${{ env.environment-name }}-tag
+        app_insights_name: ${{ env.app-insights-name }}
+        container_app_name: ${{ env.container-app-name }}
+        container_app_image_name: ${{ env.container-app-image }}
+        container_app_image_tag: ${{ env.version-no }}
+        cpu: '0.5'
+        environment_resource_group_name: ${{ env.environment-resource-group-name }}
+        memory: 1Gi
+        min_replicas: 1
+        max_replicas: 1
+        database_connection_string: Server=tcp:${{ env.sql-server-name }}.database.windows.net,1433;Authentication="Active Directory Managed Identity";Encrypt=True;Database=${{ env.sql-database-name }}
+        container_app_environment_id: ${{ steps.container-app-variables.outputs.cae-id }}
+        ghcr_username: ${{ env.ghcr-username }}
+        ghcr_token: ${{ env.ghcr-token }}
+        service_type: ${{ env.service-type }}
+        environment_name: ${{ env.environment-name }}
+        latest_revision_no: ${{ steps.container-app-variables.outputs.latest-revision-no }}
+        £dependencies
+        £dependencyBicepParameterName: ${{ env.£dependencyActionsParameterName }}
+        dependencies£

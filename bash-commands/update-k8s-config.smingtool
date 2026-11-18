@@ -1,0 +1,5 @@
+function update-k8s-config() {
+    rm ~/.kube/k8s-config.txt
+
+    kubectl config view --raw >> ~/.kube/k8s-config.txt
+}

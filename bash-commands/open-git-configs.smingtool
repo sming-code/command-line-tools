@@ -1,0 +1,5 @@
+function open-git-configs() {
+    path=$(pwd)
+
+    find "$path" -iname ".git" | xargs -I % sh -c 'code-insiders %/config'
+}

@@ -1,0 +1,55 @@
+# --- internal helpers ---
+
+function _efFindDependencies() {
+    local root="$1"
+    local path
+    path=$(find "$root" -maxdepth 1 -type d -iname '*.dependencies' | head -n1)
+    if [[ -z "$path" ]]; then
+        echo "Could not find Dependencies project under $root" >&2
+        return 1
+    fi
+    echo "$path"
+}
+
+function _efFindProject() {
+    local root="$1"
+    local path
+    path=$(find "$root" -maxdepth 1 -type d \( -iname '*.api' -o -iname '*.worker' \) | head -n1)
+    if [[ -z "$path" ]]; then
+        echo "Could not find Api or Worker project under $root" >&2
+        return 1
+    fi
+    echo "$path"
+}
+
+# --- functions ---
+
+function efUpdate() {
+    local root
+    root=$(solutionRoot) || return 1
+
+    local dependenciesPath
+    dependenciesPath=$(_efFindDependencies "$root") || return 1
+
+    local projectPath
+    projectPath=$(_efFindProject "$root") || return 1
+
+    local cmd="dotnet ef database update --project \"$dependenciesPath\" --startup-project \"$projectPath\""
+    echo "$cmd"
+    eval "$cmd"
+}
+
+function efAddMigration() {
+    local root
+    root=$(solutionRoot) || return 1
+
+    local dependenciesPath
+    dependenciesPath=$(_efFindDependencies "$root") || return 1
+
+    local projectPath
+    projectPath=$(_efFindProject "$root") || return 1
+
+    local cmd="dotnet ef migrations add \"$1\" --project \"$dependenciesPath\" --startup-project \"$projectPath\""
+    echo "$cmd"
+    eval "$cmd"
+}

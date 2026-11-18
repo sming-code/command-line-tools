@@ -1,0 +1,6 @@
+function cleanSolution() {
+    local path
+    path=$(solutionRoot) || return 1
+
+    find "$path" -iname "bin" -o -iname "obj" | xargs rm -rf
+}

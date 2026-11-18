@@ -1,0 +1,12 @@
+function dbuild() {
+    if [[ $# -eq 2 ]]; then
+        export AZ_ACCESS_TOKEN=$(az account get-access-token | grep -oP '"accessToken"\s*:\s*"\K[^"]*')
+    fi
+
+    local highestImageNo=$(docker images $1 --format json | grep -oP '"Tag"\s*:\s*"\K[\.\d]*' | xargs -n1 | sort | tail -1 )
+    local nextImageNo=$(echo $highestImageNo | awk -F. -v OFS=. '{$NF += 1 ; print}')
+
+    local cmd="docker build -t $1:$nextImageNo . --build-arg FEED_ACCESSTOKEN=$AZ_ACCESS_TOKEN"
+    echo "$cmd"
+    eval "$cmd"
+}

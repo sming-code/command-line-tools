@@ -1,0 +1,8 @@
+function kshell() {
+    local podName=$(kubectl get pods --all-namespaces | grep $1 | awk '{print $2}')
+    local podNamespace=$(kubectl get pods --all-namespaces | grep $1 | awk '{print $1}')
+
+    local cmd="kubectl exec --stdin --tty -n $podNamespace $podName -- /bin/bash"
+    echo "$cmd"
+    eval "$cmd"
+}

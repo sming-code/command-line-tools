@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Use IntelliSense to find out which attributes exist for C# debugging
+            // Use hover for the description of the existing attributes
+            // For further information visit https://github.com/dotnet/vscode-csharp/blob/main/debugger-launchjson.md
+            "name": ".NET Core Launch (console)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            // If you have changed target frameworks, make sure to update the program path.
+            "program": "${workspaceFolder}/Tag.CommandLineTools.PointToUtilityPackages/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityPackages.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Tag.CommandLineTools.PointToUtilityPackages",
+            // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
+            // Use IntelliSense to find out which attributes exist for C# debugging
+            // Use hover for the description of the existing attributes
+            // For further information visit https://github.com/dotnet/vscode-csharp/blob/main/debugger-launchjson.md
+            "name": ".BuildPipeline - DomainContainerApp",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "buildpipeline-dca",
+            // If you have changed target frameworks, make sure to update the program path.
+            "program": "${workspaceFolder}/Tag.CommandLineTools.BuildPipelines.DomainContainerApp/bin/Debug/net10.0/Tag.CommandLineTools.BuildPipelines.DomainContainerApp.dll",
+            "args": [ "/home/matt/development/sming-code/demo-customer-svc/" ],
+            "cwd": "${workspaceFolder}/Tag.CommandLineTools.BuildPipelines.DomainContainerApp",
+            // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
+            "console": "internalConsole",
+            "stopAtEntry": false
+        },
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        }
+    ]
+}

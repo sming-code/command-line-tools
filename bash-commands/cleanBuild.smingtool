@@ -1,0 +1,12 @@
+function cleanBuild() {
+    local path
+    path=$(solutionRoot) || return 1
+
+    find "$path" -iname "bin" -o -iname "obj" | xargs rm -rf
+
+    if [[ $# -eq 0 ]]; then
+        dotnet build "$path"
+    else
+        dotnet build "$1"
+    fi
+}

@@ -1,0 +1,39 @@
+#--- internal helpers ---
+
+function _findProject() {
+    local root="$1"
+    local project="$2"
+
+    local path
+    path=$(find "$root" -maxdepth 1 -type d -iname "*.$project" | head -n1)
+    if [[ -z "$path" ]]; then
+        echo "Could not find $project project under $root" >&2
+        return 1
+    fi
+    echo "$path"
+}
+
+function _runProject()
+{
+    local project="$1"
+
+    local root
+    root=$(solutionRoot) || return 1
+
+    local projectPath
+    projectPath=$(_findProject "$root" $project) || return 1
+
+    local cmd="dotnet run --project \"$projectPath\""
+    echo "$cmd"
+    eval "$cmd"
+}
+
+# --- functions ---
+
+function runApi() {
+    _runProject 'Api'
+}
+
+function runWorker() {
+    _runProject 'Worker'
+}

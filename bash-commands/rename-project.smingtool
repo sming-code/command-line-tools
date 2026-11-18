@@ -1,0 +1,11 @@
+function rename-project() {
+    path=$(pwd)
+    while [[ "$path" != "" && ! -e "$path/.sming/" ]]; do
+        path=${path%/*}
+    done
+
+    local cmd="find \"$path\" -iname \"$1*\" | sed 'p;s/\\$1/\\$2/' | xargs -n2 mv"
+    echo "$cmd"
+    eval "$cmd"
+    eval "$cmd"
+}

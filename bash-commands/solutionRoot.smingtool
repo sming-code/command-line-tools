@@ -1,0 +1,14 @@
+function solutionRoot() {
+    local path=$(pwd)
+    while [[ "$path" != "" && ! -e "$path/.sming/" ]]; do
+        path=${path%/*}
+    done
+
+    if [[ -z "$path" ]]; then
+        echo "Could not find solution root. Make sure you have run 'smingInit'" >&2
+        return 1
+    fi
+
+    echo "$path"
+    return 0
+}

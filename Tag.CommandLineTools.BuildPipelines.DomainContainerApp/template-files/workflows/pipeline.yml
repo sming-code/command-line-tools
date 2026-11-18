@@ -1,0 +1,119 @@
+name: £friendly-name pipeline.
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      deploy-to-dev:
+        description: 'Deploy branch container to dev environment for testing'
+        required: false
+        type: boolean
+        default: false
+      log-level:
+        description: Log level to use
+        type: choice
+        default: Warning
+        options:
+          - Trace
+          - Debug
+          - Information
+          - Warning
+          - Error
+          - Critical
+      £dependencies
+      £dependencyActionsParameterName:
+        description: £dependencyPropertyHeading
+        type: choice
+        options:
+          - default
+          - branch
+        default: default
+        required: true
+      dependencies£
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  log-level: ${{ inputs.log-level }}
+
+jobs:
+  variables:
+    name: Generate variables
+    runs-on: ubuntu-latest
+    steps:
+    - uses: £github-org-name/get-version-no-action@v1
+      id: get-version
+      with:
+        major: 1
+        minor: 0
+    outputs:
+      version-no: ${{ steps.get-version.outputs.version-no }}
+      last-release-tag: ${{ steps.get-version.outputs.last-release-tag }}
+
+  build-test:
+    name: Build Test
+    runs-on: ubuntu-latest
+    steps:
+    - uses: £github-org-name/build-test-action@v1
+
+  build-docker-images:
+    name: Build docker images
+    runs-on: ubuntu-latest
+    needs: [ variables ]
+    strategy:
+      fail-fast: true
+      matrix:
+        service-type: [ £service-types ]
+    steps:
+    - uses: £github-org-name/build-docker-image-action@v1
+      with:
+        project-name-root: £project-name-root
+        image-name-root: £app-name
+        dockerfile-name-root: Dockerfile
+        service-type: ${{ matrix.service-type }}
+        version-number: ${{ needs.variables.outputs.version-no }}
+
+  get-branch-suffix:
+    name: Get branch suffix
+    if: ${{ (github.ref == 'refs/heads/main') || (inputs.deploy-to-dev == true) }}
+    runs-on: ubuntu-latest
+    steps:
+    - uses: £github-org-name/get-branch-suffix-action@v1
+      id: get-suffix
+      with:
+        branch-name: ${{ case(github.head_ref == '', github.ref_name, github.head_ref) }}
+    outputs:
+      branch-suffix: ${{ steps.get-suffix.outputs.branch-suffix }}
+
+  £stages:Dev,Test,Prod
+  deploy-£stageLowerName:
+    name: Deploy container app and related resources to £stageLowerName environment
+    needs: [ variables, get-branch-suffix, build-docker-images£stageIfDev;, build-test~Test;, deploy-dev~Prod;, deploy-teststageIf£ ]
+£stageIfDev;    if: ${{ (github.ref == 'refs/heads/main') || (inputs.deploy-to-dev == true) }}~Test;    if: ${{ (github.ref == 'refs/heads/main') }}~Prod;stageIf£
+    uses: ./.github/workflows/deploy-container-app-to-environment.yml
+    with:
+      app-name: £app-name
+      app-insights-name: insight-£app-name-£stageLowerName${{ needs.get-branch-suffix.outputs.branch-suffix }}
+      branch-suffix: ${{ needs.get-branch-suffix.outputs.branch-suffix }}
+      container-app-environment-name: caenv-£stageLowerName-tag-£logical-area
+      environment-name: £stageLowerName
+      environment-resource-group-name: rg-£stageLowerName-tag
+      log-analytics-workspace-name: log-analytics-£stageLowerName-tag
+      resource-group-name: ${{ case(needs.get-branch-suffix.outputs.branch-suffix == '', 'rg-£app-name-£stageLowerName', format('rg-£stageLowerName{0}', needs.get-branch-suffix.outputs.branch-suffix)) }}
+      sql-database-name:  sql-£app-name-£stageLowerName${{ needs.get-branch-suffix.outputs.branch-suffix }}
+      sql-server-name: £stageLowerName-tag
+      subscription: £stageIfDev;sub-tag-testing~Test;sub-tag-testing~Prod;sub-tag-testingstageIf£
+      version-no: ${{ needs.variables.outputs.version-no }}
+      £dependencies
+      £dependencyActionsParameterName: ${{ case(inputs.£dependencyActionsParameterName == 'default', '', needs.get-branch-suffix.outputs.branch-suffix) }}
+      dependencies£
+    secrets:
+      ghcr-username: ${{ secrets.GHCR_USERNAME }}
+      ghcr-token: ${{ secrets.GHCR_TOKEN }}
+      client-id: ${{ secrets.AZURE_CLIENT_ID_£stageUpperName }}
+      tenant-id: ${{ secrets.AZURE_TENANT_ID_£stageUpperName }}
+      subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID_£stageUpperName }}
+
+  stages£

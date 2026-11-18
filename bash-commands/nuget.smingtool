@@ -1,0 +1,3 @@
+function nugetNuke() {
+    dotnet nuget locals all --clear
+}

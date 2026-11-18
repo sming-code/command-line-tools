@@ -1,0 +1,15 @@
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.deps.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.runtimeconfig.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/bin/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.pdb
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.GeneratedMSBuildEditorConfig.editorconfig
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.AssemblyInfoInputs.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.AssemblyInfo.cs
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.csproj.CoreCompileInputs.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.sourcelink.json
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/refint/Tag.CommandLineTools.PointToUtilityProjects.dll
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.pdb
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/Tag.CommandLineTools.PointToUtilityProjects.genruntimeconfig.cache
+/home/matt/development/git/command-line-tools/Tag.CommandLineTools.PointToUtilityProjects/obj/Debug/net10.0/ref/Tag.CommandLineTools.PointToUtilityProjects.dll

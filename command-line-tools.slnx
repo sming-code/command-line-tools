@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Tag.CommandLineTools.BuildPipelines.DomainContainerApp/Tag.CommandLineTools.BuildPipelines.DomainContainerApp.csproj" />
+  <Project Path="Tag.CommandLineTools.PointToUtilityPackages/Tag.CommandLineTools.PointToUtilityPackages.csproj" />
+  <Project Path="Tag.CommandLineTools.PointToUtilityProjects/Tag.CommandLineTools.PointToUtilityProjects.csproj" />
+  <Project Path="Tag.CommandLineTools.StandardizeProjectFiles/Tag.CommandLineTools.StandardizeProjectFiles.csproj" />
+</Solution>

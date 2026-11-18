@@ -1,0 +1,153 @@
+name: Deploy container app to environment
+
+on:
+  workflow_call:
+    inputs:
+      app-name:
+        required: true
+        type: string
+      app-insights-name:
+        required: true
+        type: string
+      branch-suffix:
+        required: true
+        type: string
+      container-app-environment-name:
+        required: true
+        type: string
+      environment-name:
+        required: true
+        type: string
+      environment-resource-group-name:
+        required: true
+        type: string
+      log-analytics-workspace-name:
+        required: true
+        type: string
+      resource-group-name:
+        required: true
+        type: string
+      sql-database-name:
+        required: true
+        type: string
+      sql-server-name:
+        required: true
+        type: string
+      subscription:
+        required: true
+        type: string
+      version-no:
+        required: true
+        type: string
+      £dependencies
+      £dependencyActionsParameterName:
+        required: true
+        type: string
+      dependencies£
+    secrets:
+      ghcr-username:
+        required: true
+      ghcr-token:
+        required: true
+      client-id:
+        required: true
+      tenant-id:
+        required: true
+      subscription-id:
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  app-name: ${{ inputs.app-name }}
+  app-insights-name: ${{ inputs.app-insights-name }}
+  branch-suffix: ${{ inputs.branch-suffix }}
+  container-app-environment-name: ${{ inputs.container-app-environment-name }}
+  environment-name: ${{ inputs.environment-name }}
+  environment-resource-group-name: ${{ inputs.environment-resource-group-name }}
+  log-analytics-workspace-name: ${{ inputs.log-analytics-workspace-name }}
+  resource-group-name: ${{ inputs.resource-group-name }}
+  sql-database-name: ${{ inputs.sql-database-name }}
+  sql-server-name: ${{ inputs.sql-server-name }}
+  subscription: ${{ inputs.subscription }}
+  version-no: ${{ inputs.version-no }}
+  £dependencies
+  £dependencyActionsParameterName: ${{ inputs.£dependencyActionsParameterName }}
+  dependencies£
+  ghcr-token: ${{ secrets.ghcr-token }}
+  ghcr-username: ${{ secrets.ghcr-username }}
+  subscription-id: ${{ secrets.subscription-id }}
+
+jobs:
+  deploy-to-environment-dependencies:
+    name: Deploy to environment (ensure dependencies)
+    environment: ${{ inputs.environment-name }}
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - uses: azure/login@v3
+      with:
+        client-id: ${{ secrets.client-id }}
+        tenant-id: ${{ secrets.tenant-id }}
+        subscription-id: ${{ secrets.subscription-id }}
+
+    - uses: £github-org-name/ensure-container-app-dependencies-action@v1
+
+    £serviceTypes
+    - id: ensure-£serviceTypeLowerName-container-app
+      uses: ./.github/actions/ensure-container-app
+      env:
+        service-type: £serviceTypeLowerName
+        container-app-name: '£app-name-£serviceTypeLowerName-${{ env.environment-name }}${{ inputs.branch-suffix }}'
+      background: true
+
+    serviceTypes£
+
+    - name: Wait for container apps to be ensured
+      wait: [
+        £serviceTypes
+        ensure-£serviceTypeLowerName-container-app,
+        serviceTypes£
+      ]
+
+    - name: get-container-app-principal-ids
+      id: container-app-principal-ids
+      shell: bash
+      run: |
+        £serviceTypes
+        principalId£serviceTypePascalName="$(az containerapp show --name £app-name-£serviceTypeLowerName-${{ env.environment-name }}${{ inputs.branch-suffix }} -g ${{ env.resource-group-name }} --query 'identity.principalId')"
+        serviceTypes£
+        £serviceTypes
+        echo "principal-id-£serviceTypeLowerName=$principalId£serviceTypePascalName" >> $GITHUB_OUTPUT
+        serviceTypes£
+
+    £serviceTypes
+    - name: ensure-container-app-£serviceTypeLowerName-sql-server-access
+      if: ${{ steps.ensure-£serviceTypeLowerName-container-app.outputs.container-app-exists == 0 }}
+      uses: azure/sql-action@v2.3
+      with:
+        connection-string: Server=tcp:${{ env.sql-server-name }}.database.windows.net,1433;Initial Catalog=${{ env.sql-database-name }};Authentication=Active Directory Default;Encrypt=True;
+        path: ./.github/sql/initialize-user.sql
+        arguments: '-v CaName=£app-name-£serviceTypeLowerName-${{ env.environment-name }}${{ inputs.branch-suffix }}'
+
+    serviceTypes£
+
+    £serviceTypes    
+    - id: create-£serviceTypeLowerName-container-app-revision
+      uses: ./.github/actions/deploy-container-app
+      env:
+        service-type: £serviceTypeLowerName
+        container-app-image: '£app-name-£serviceTypeLowerName'
+        container-app-name: '£app-name-£serviceTypeLowerName-${{ env.environment-name }}${{ inputs.branch-suffix }}'
+      background: true
+
+    serviceTypes£
+
+    - name: Wait for container apps to be deployed
+      wait: [
+        £serviceTypes
+        create-£serviceTypeLowerName-container-app-revision,
+        serviceTypes£
+      ]
